@@ -1,0 +1,5 @@
+# Minimal Supabase CLI config (used by `supabase functions serve/deploy`).
+project_id = "cross-app-store"
+
+[functions.api]
+verify_jwt = false
