@@ -3,87 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page &amp; Quill Book Store (79732)</title>
+  <title>Book Store</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap">
-      <h1>📚 Page &amp; Quill Book Store</h1>
-      <p class="subtitle">Cross-Application REST API Integration · Salih Efe Öztürk (79732) · Partner: Sudenaz Çetinkaya (79730)</p>
-    </div>
-  </header>
+  <h1>Book Store</h1>
 
-  <main class="wrap">
-    <!-- LOCAL PRODUCTS -->
-    <section id="our-products" class="panel local">
-      <div class="panel-head">
-        <h2>Our products <span class="tag tag-local">Local · our database</span></h2>
-        <button id="btn-new" class="btn">+ Add book</button>
-      </div>
+  <h2>Our products</h2>
 
-      <form id="product-form" class="product-form hidden" novalidate>
-        <h3 id="form-title">Add a new book</h3>
-        <input type="hidden" id="f-id">
-        <div class="grid">
-          <label>Name *
-            <input id="f-name" type="text" maxlength="200" required placeholder="e.g. Clean Code">
-          </label>
-          <label>Price (PLN) *
-            <input id="f-price" type="number" min="0" step="0.01" required placeholder="89.90">
-          </label>
-          <label>Category
-            <input id="f-category" type="text" maxlength="100" value="Books">
-          </label>
-          <label class="full">Description
-            <textarea id="f-description" rows="2" maxlength="2000" placeholder="Short description"></textarea>
-          </label>
-        </div>
-        <p id="form-error" class="form-error" role="alert"></p>
-        <div class="actions">
-          <button type="submit" class="btn" id="btn-save">Save</button>
-          <button type="button" class="btn btn-ghost" id="btn-cancel">Cancel</button>
-        </div>
-      </form>
+  <form id="product-form">
+    <input type="hidden" id="f-id">
+    <input id="f-name" placeholder="Title">
+    <input id="f-description" placeholder="Description">
+    <input id="f-price" type="number" step="0.01" min="0" placeholder="Price (PLN)">
+    <input id="f-category" placeholder="Category" value="Books">
+    <button type="submit" id="btn-save">Add</button>
+    <button type="button" id="btn-cancel" hidden>Cancel</button>
+  </form>
+  <p id="form-error" class="error"></p>
 
-      <p id="local-status" class="status" role="status">Loading…</p>
-      <div class="table-wrap">
-        <table id="local-table" class="hidden">
-          <thead>
-            <tr><th>ID</th><th>Name</th><th>Description</th><th>Category</th><th class="num">Price</th><th>Updated</th><th></th></tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </section>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Title</th><th>Description</th><th>Category</th><th>Price</th><th></th></tr>
+    </thead>
+    <tbody id="local-rows"></tbody>
+  </table>
+  <p id="local-status"></p>
 
-    <!-- EXTERNAL PRODUCTS -->
-    <section id="external-products" class="panel external">
-      <div class="panel-head">
-        <h2>External supplier products <span class="tag tag-external">Read-only · partner API</span></h2>
-        <button id="btn-refresh-external" class="btn btn-ghost">↻ Refresh</button>
-      </div>
-      <p class="hint">Loaded by our backend from the partner's REST API (<code>GET /external</code>). The browser never calls the partner directly.</p>
-      <div id="external-warning" class="warning hidden" role="alert">
-        ⚠ The external supplier is currently unavailable. Our own products keep working; please try again later.
-      </div>
-      <p id="external-status" class="status" role="status">Loading…</p>
-      <div class="table-wrap">
-        <table id="external-table" class="hidden">
-          <thead>
-            <tr><th>ID</th><th>Name</th><th>Description</th><th>Category</th><th class="num">Price</th></tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <p id="external-source" class="source"></p>
-    </section>
-  </main>
+  <h2>External supplier products</h2>
+  <p id="external-warning" class="warning" hidden>Supplier is unavailable at the moment. Please try again later.</p>
 
-  <footer class="wrap footer">
-    <a href="https://github.com/vistula-team-project-79732/cross-app-store">Source code</a> ·
-    <a href="https://naz79730.github.io/cross-app-store/">Partner application (79730)</a>
-  </footer>
+  <table id="external-table">
+    <thead>
+      <tr><th>ID</th><th>Name</th><th>Description</th><th>Category</th><th>Price</th></tr>
+    </thead>
+    <tbody id="external-rows"></tbody>
+  </table>
+  <p><button id="btn-refresh-external">Refresh</button></p>
+
+  <hr>
+  <p class="footer">Salih Efe Öztürk (79732) &ndash; partner: Sudenaz Çetinkaya (79730)</p>
 
   <script src="config.js"></script>
   <script src="app.js"></script>

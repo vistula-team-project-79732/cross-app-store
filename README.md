@@ -1,4 +1,4 @@
-# Cross-App Store — Page & Quill Book Store
+# Cross-App Store - Book Store
 
 Practical Assignment – **Cross-Application REST API Integration** (IT Elective IV: Team project)
 
@@ -9,18 +9,18 @@ Practical Assignment – **Cross-Application REST API Integration** (IT Elective
 
 ## Description
 
-A small online **book store**. The web interface lets you create, read, update and delete books that are stored in this application's own database ("**Our products**"). The same page also shows the products of the partner application ("**External supplier products**"). Those come from the partner's REST API, but the browser never calls the partner directly: our backend calls it and returns the result through our own API.
+A simple online book store. On the page you can add, edit and delete books, which are saved in this app's own database ("Our products"). Below that the page shows the products of my partner's app ("External supplier products"). These come from the partner's REST API. The browser does not call the partner directly, my backend does it and returns the result from my own API.
 
 - Own frontend: plain HTML/CSS/JavaScript, hosted on GitHub Pages
-- Own backend / REST API: Supabase Edge Function `api` (Deno, TypeScript)
-- Own database: PostgreSQL table `products` in our own Supabase project, Row Level Security enabled, no policies for `anon` — it can only be reached through the Edge Function
+- Own backend / REST API: Supabase Edge Function `api` (Deno / TypeScript)
+- Own database: PostgreSQL table `products` in our own Supabase project, Row Level Security enabled, no policies for `anon` - it can only be reached through the Edge Function
 - Integration: `GET /external` on our backend → partner `GET /products` (5 s timeout). If the partner is down, local features keep working and the external section shows a warning.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    subgraph A["App A — Book store (79732)"]
+    subgraph A["App A - Book store (79732)"]
         UA["Frontend<br/>GitHub Pages<br/>vistula-team-project-79732.github.io/cross-app-store"]
         BA["REST API<br/>Supabase Edge Function 'api'<br/>lfzlxithtkpqsariqdev"]
         DA[("PostgreSQL<br/>table products<br/>RLS on")]
@@ -28,7 +28,7 @@ flowchart LR
         BA -- "service role (server side only)" --> DA
     end
 
-    subgraph B["App B — Partner (79730)"]
+    subgraph B["App B - Partner (79730)"]
         UB["Frontend<br/>GitHub Pages<br/>naz79730.github.io/cross-app-store"]
         BB["REST API<br/>Supabase Edge Function 'api'<br/>lnpelkltujvwxmfanout"]
         DB[("PostgreSQL<br/>table products<br/>RLS on")]
@@ -254,6 +254,6 @@ Adding / editing a book:
 
 ![Add book form](docs/screenshots/02_add_form.png)
 
-Partner API unavailable (outage simulated locally by making `/external` return `{"available": false, "items": []}`) — local products still work, the external section shows a warning:
+Partner API unavailable (outage simulated locally by making `/external` return `{"available": false, "items": []}`) - local products still work, the external section shows a warning:
 
 ![Partner unavailable warning](docs/screenshots/03_partner_unavailable.png)
