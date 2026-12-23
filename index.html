@@ -7,42 +7,51 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Book Store</h1>
+  <div class="page">
+    <h1>Book Store</h1>
+    <p>Our own books and the products of our supplier.
+      <a href="https://naz79730.github.io/cross-app-store/">Visit the partner store</a></p>
 
-  <h2>Our products</h2>
+    <div class="box">
+      <h2>Add or edit a book</h2>
+      <form id="product-form">
+        <input type="hidden" id="f-id">
+        <div class="fields">
+          <label>Title
+            <input id="f-name">
+          </label>
+          <label>Category
+            <input id="f-category" value="Books">
+          </label>
+          <label>Price (PLN)
+            <input id="f-price" type="number" step="0.01" min="0">
+          </label>
+        </div>
+        <label>Description
+          <input id="f-description">
+        </label>
+        <p id="form-error" class="error"></p>
+        <button type="submit" id="btn-save">Save</button>
+        <button type="button" id="btn-cancel">Cancel</button>
+      </form>
+    </div>
 
-  <form id="product-form">
-    <input type="hidden" id="f-id">
-    <input id="f-name" placeholder="Title">
-    <input id="f-description" placeholder="Description">
-    <input id="f-price" type="number" step="0.01" min="0" placeholder="Price (PLN)">
-    <input id="f-category" placeholder="Category" value="Books">
-    <button type="submit" id="btn-save">Add</button>
-    <button type="button" id="btn-cancel" hidden>Cancel</button>
-  </form>
-  <p id="form-error" class="error"></p>
+    <div class="box">
+      <h2>Our products <span class="tag">own database</span></h2>
+      <p id="local-status"></p>
+      <div id="local-list" class="cards"></div>
+    </div>
 
-  <table>
-    <thead>
-      <tr><th>ID</th><th>Title</th><th>Description</th><th>Category</th><th>Price</th><th></th></tr>
-    </thead>
-    <tbody id="local-rows"></tbody>
-  </table>
-  <p id="local-status"></p>
+    <div class="box">
+      <h2>External supplier products <span class="tag">partner REST API</span></h2>
+      <p id="external-warning" class="warning" hidden>Supplier is unavailable at the moment. Our own books still work, please try again later.</p>
+      <p id="external-status"></p>
+      <div id="external-list" class="cards"></div>
+      <button id="btn-refresh-external">Refresh</button>
+    </div>
 
-  <h2>External supplier products</h2>
-  <p id="external-warning" class="warning" hidden>Supplier is unavailable at the moment. Please try again later.</p>
-
-  <table id="external-table">
-    <thead>
-      <tr><th>ID</th><th>Name</th><th>Description</th><th>Category</th><th>Price</th></tr>
-    </thead>
-    <tbody id="external-rows"></tbody>
-  </table>
-  <p><button id="btn-refresh-external">Refresh</button></p>
-
-  <hr>
-  <p class="footer">Salih Efe Öztürk (79732) &ndash; partner: Sudenaz Çetinkaya (79730)</p>
+    <p class="footer">Salih Efe Öztürk (79732) &ndash; partner: Sudenaz Çetinkaya (79730)</p>
+  </div>
 
   <script src="config.js"></script>
   <script src="app.js"></script>

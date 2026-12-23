@@ -39,27 +39,24 @@ async function loadProducts() {
   try {
     products = await api("/products");
   } catch (e) {
-    $("local-rows").innerHTML = "";
+    $("local-list").innerHTML = "";
     $("local-status").textContent = "Could not load products: " + e.message;
     return;
   }
 
-  $("local-status").textContent = products.length == 0 ? "No products yet." : "";
+  $("local-status").textContent = products.length == 0 ? "No books yet." : "";
   let html = "";
   for (const p of products) {
-    html += `<tr>
-      <td>${p.id}</td>
-      <td>${esc(p.name)}</td>
-      <td>${esc(p.description)}</td>
-      <td>${esc(p.category)}</td>
-      <td>${price(p.price)}</td>
-      <td>
-        <button onclick="editProduct(${p.id})">Edit</button>
-        <button onclick="deleteProduct(${p.id})">Delete</button>
-      </td>
-    </tr>`;
+    html += `<div class="card">
+      <h3>${esc(p.name)}</h3>
+      <p class="category">${esc(p.category)}</p>
+      <p>${esc(p.description)}</p>
+      <p class="price">${price(p.price)}</p>
+      <button onclick="editProduct(${p.id})">Edit</button>
+      <button onclick="deleteProduct(${p.id})">Delete</button>
+    </div>`;
   }
-  $("local-rows").innerHTML = html;
+  $("local-list").innerHTML = html;
 }
 
 function editProduct(id) {
@@ -69,15 +66,12 @@ function editProduct(id) {
   $("f-description").value = p.description;
   $("f-price").value = p.price;
   $("f-category").value = p.category;
-  $("btn-save").textContent = "Save";
-  $("btn-cancel").hidden = false;
+  window.scrollTo(0, 0);
 }
 
 function resetForm() {
   $("product-form").reset();
   $("f-id").value = "";
-  $("btn-save").textContent = "Add";
-  $("btn-cancel").hidden = true;
   $("form-error").textContent = "";
 }
 
@@ -138,23 +132,23 @@ async function loadExternal() {
 
   if (!data.available) {
     $("external-warning").hidden = false;
-    $("external-table").hidden = true;
+    $("external-status").textContent = "";
+    $("external-list").innerHTML = "";
     return;
   }
 
   $("external-warning").hidden = true;
-  $("external-table").hidden = false;
+  $("external-status").textContent = data.items.length + " products from the supplier.";
   let html = "";
   for (const p of data.items) {
-    html += `<tr>
-      <td>${esc(p.id)}</td>
-      <td>${esc(p.name)}</td>
-      <td>${esc(p.description)}</td>
-      <td>${esc(p.category)}</td>
-      <td>${price(p.price)}</td>
-    </tr>`;
+    html += `<div class="card">
+      <h3>${esc(p.name)}</h3>
+      <p class="category">${esc(p.category)}</p>
+      <p>${esc(p.description)}</p>
+      <p class="price">${price(p.price)}</p>
+    </div>`;
   }
-  $("external-rows").innerHTML = html;
+  $("external-list").innerHTML = html;
 }
 
 $("product-form").addEventListener("submit", saveProduct);
