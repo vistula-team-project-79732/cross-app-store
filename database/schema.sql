@@ -34,6 +34,11 @@ for each row execute function public.products_set_updated_at();
 alter table public.products enable row level security;
 revoke all on public.products from anon, authenticated;
 
+-- New tables are not exposed to the API roles by default, so grant the
+-- service role (used only by the Edge Function) explicit access.
+grant select, insert, update, delete on public.products to service_role;
+grant usage, select on sequence public.products_id_seq to service_role;
+
 -- Sample data (only inserted when the table is empty).
 insert into public.products (name, description, price, category)
 select * from (values

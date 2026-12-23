@@ -236,7 +236,13 @@ npx supabase login
 npx supabase functions deploy api --project-ref lfzlxithtkpqsariqdev --no-verify-jwt
 ```
 
+The function can also be deployed from the Supabase dashboard (Edge Functions → Deploy a new function → Via editor) with the three files `index.ts`, `handler.ts` and `store.ts`; afterwards turn **Verify JWT** off in the function settings.
+
 The database schema is applied once by running `database/schema.sql` in the Supabase SQL Editor. GitHub Pages serves the `main` branch root.
+
+## Test results
+
+All endpoints were tested against the deployed API with curl (status codes match the contract, including 400/404 cases and `/external`). The full output is in [`docs/curl_tests.txt`](docs/curl_tests.txt). Unit tests: `deno test supabase/functions/api/` (7 tests, in-memory store and mocked partner, including timeout and partner-down cases).
 
 ## Screenshots
 
@@ -248,6 +254,6 @@ Adding / editing a book:
 
 ![Add book form](docs/screenshots/02_add_form.png)
 
-Partner API unavailable — local products still work, the external section shows a warning:
+Partner API unavailable (outage simulated locally by making `/external` return `{"available": false, "items": []}`) — local products still work, the external section shows a warning:
 
 ![Partner unavailable warning](docs/screenshots/03_partner_unavailable.png)

@@ -1,0 +1,48 @@
+$ curl -s -w '\nHTTP %{http_code}' https://lfzlxithtkpqsariqdev.supabase.co/functions/v1/api/products
+[{"id":1,"name":"Clean Code","description":"A book about writing readable code","price":89.9,"category":"Books","updatedAt":"2026-12-23T17:18:39Z"},{"id":2,"name":"The Pragmatic Programmer","description":"Practical advice for software developers","price":99,"category":"Books","updatedAt":"2026-12-23T17:18:39Z"},{"id":3,"name":"Designing Data-Intensive Applications","description":"Databases, streams and distributed systems explained","price":149.5,"category":"Books","updatedAt":"2026-12-23T17:18:39Z"},{"id":4,"name":"Refactoring","description":"Improving the design of existing code","price":119.99,"category":"Books","updatedAt":"2026-12-23T17:18:39Z"},{"id":5,"name":"Head First Design Patterns","description":"A brain-friendly guide to design patterns","price":109,"category":"Books","updatedAt":"2026-12-23T17:18:39Z"}]
+HTTP 200
+
+$ curl -s -w '\nHTTP %{http_code}' https://lfzlxithtkpqsariqdev.supabase.co/functions/v1/api/products/1
+{"id":1,"name":"Clean Code","description":"A book about writing readable code","price":89.9,"category":"Books","updatedAt":"2026-12-23T17:18:39Z"}
+HTTP 200
+
+$ curl -s -w '\nHTTP %{http_code}' https://lfzlxithtkpqsariqdev.supabase.co/functions/v1/api/products/9999
+{"error":"Product not found"}
+HTTP 404
+
+$ curl -s -w '\nHTTP %{http_code}' -X POST https://lfzlxithtkpqsariqdev.supabase.co/functions/v1/api/products -H 'Content-Type: application/json' -d '{"name":"Domain-Driven Design","description":"Tackling complexity in the heart of software","price":139.00,"category":"Books"}'
+{"id":6,"name":"Domain-Driven Design","description":"Tackling complexity in the heart of software","price":139,"category":"Books","updatedAt":"2026-12-23T17:26:34Z"}
+HTTP 201
+
+$ curl -s -w '\nHTTP %{http_code}' -X POST https://lfzlxithtkpqsariqdev.supabase.co/functions/v1/api/products -H 'Content-Type: application/json' -d '{"description":"no name","price":10}'
+{"error":"Field 'name' is required"}
+HTTP 400
+
+$ curl -s -w '\nHTTP %{http_code}' -X POST https://lfzlxithtkpqsariqdev.supabase.co/functions/v1/api/products -H 'Content-Type: application/json' -d '{"name":"Bad","price":-5}'
+{"error":"Field 'price' must be >= 0"}
+HTTP 400
+
+$ curl -s -w '\nHTTP %{http_code}' -X PUT https://lfzlxithtkpqsariqdev.supabase.co/functions/v1/api/products/6 -H 'Content-Type: application/json' -d '{"name":"Domain-Driven Design","description":"The blue book","price":129.00,"category":"Books"}'
+{"id":6,"name":"Domain-Driven Design","description":"The blue book","price":129,"category":"Books","updatedAt":"2026-12-23T17:26:35Z"}
+HTTP 200
+
+$ curl -s -w '\nHTTP %{http_code}' -X PUT https://lfzlxithtkpqsariqdev.supabase.co/functions/v1/api/products/6 -H 'Content-Type: application/json' -d '{"name":"","price":1}'
+{"error":"Field 'name' is required"}
+HTTP 400
+
+$ curl -s -w '\nHTTP %{http_code}' -X PUT https://lfzlxithtkpqsariqdev.supabase.co/functions/v1/api/products/9999 -H 'Content-Type: application/json' -d '{"name":"X","price":1}'
+{"error":"Product not found"}
+HTTP 404
+
+$ curl -s -w '\nHTTP %{http_code}' -X DELETE https://lfzlxithtkpqsariqdev.supabase.co/functions/v1/api/products/6
+
+HTTP 204
+
+$ curl -s -w '\nHTTP %{http_code}' -X DELETE https://lfzlxithtkpqsariqdev.supabase.co/functions/v1/api/products/6
+{"error":"Product not found"}
+HTTP 404
+
+$ curl -s -w '\nHTTP %{http_code}' https://lfzlxithtkpqsariqdev.supabase.co/functions/v1/api/external
+{"available":true,"source":"https://lnpelkltujvwxmfanout.supabase.co/functions/v1/api","items":[{"id":1,"name":"USB-C Hub 6-in-1","description":"HDMI, three USB ports, card reader and power delivery","price":149,"category":"Adapters","updatedAt":"2026-12-22T19:48:03.780945+00:00"},{"id":2,"name":"Wireless Mouse","description":"Silent 2.4 GHz mouse with adjustable DPI","price":69.9,"category":"Peripherals","updatedAt":"2026-12-22T19:48:03.780945+00:00"},{"id":3,"name":"Mechanical Keyboard","description":"Compact 75% keyboard with brown switches","price":279,"category":"Peripherals","updatedAt":"2026-12-22T19:48:03.780945+00:00"},{"id":4,"name":"Laptop Stand","description":"Foldable aluminium stand for 11 to 17 inch laptops","price":119,"category":"Accessories","updatedAt":"2026-12-22T19:48:03.780945+00:00"},{"id":5,"name":"GaN Charger 65W","description":"Small charger with two USB-C ports and one USB-A port","price":129,"category":"Power","updatedAt":"2026-12-22T19:48:03.780945+00:00"}]}
+HTTP 200
+

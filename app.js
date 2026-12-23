@@ -31,7 +31,8 @@
   async function api(path, options = {}) {
     const res = await fetch(API + path, {
       ...options,
-      headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+      // Content-Type only when there is a body, so simple GETs need no CORS preflight.
+      headers: { ...(options.body ? { "Content-Type": "application/json" } : {}), ...(options.headers || {}) },
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     if (res.status === 204) return null;
